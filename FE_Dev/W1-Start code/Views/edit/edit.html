@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Quiz App - Edit Quiz</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+        }
+
+        .question-item:hover {
+            background-color: #f9fafb;
+        }
+
+        .answer-input:focus {
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+        }
+
+        .modal-overlay {
+            background-color: rgba(0, 0, 0, 0.5);
+        }
+    </style>
+</head>
+
+<body class="bg-gray-50">
+    <nav class="bg-white shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <div class="flex items-center">
+                    <div class="flex-shrink-0 flex items-center">
+                        <img class="w-8 h-8 mr-2 flex items-center" src="/Img/logo.png" alt="Quiz App Logo">
+                        <h1 class="text-2xl font-bold text-gray-900"><span>Quiz App</span></h1>
+                    </div>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <a href="/index.html"
+                        class="px-4 py-2 rounded-lg bg-gray-100 hover:bg-gray-200 text-gray-800 font-medium transition duration-150">
+                        Home
+                    </a>
+                    <a href="/Views/play/play.html"
+                        class="px-4 py-2 rounded-lg bg-blue-600 hover:bg-blue-700 text-white font-medium transition duration-150">
+                        Play Quiz
+                    </a>
+                    <a href="/Views/edit/edit.html"
+                        class="px-4 py-2 rounded-lg bg-green-600 hover:bg-green-700 text-white font-medium transition duration-150">
+                        Edit Quiz
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="max-w-6xl mx-auto mt-8 px-4">
+        <div class="text-center mb-8">
+            <h1 class="text-4xl font-bold text-gray-900 mb-2">Quiz App</h1>
+            <p class="text-xl text-gray-600">Edit quiz</p>
+        </div>
+
+        <div class="bg-white rounded-xl shadow-lg overflow-hidden mb-8">
+            <div class="bg-gray-50 px-6 py-4 border-b border-gray-200 flex justify-between items-center">
+                <h2 class="text-xl font-semibold text-gray-800">Questions</h2>
+                <button id="add-question-btn"
+                    class="px-4 py-2 bg-green-600 hover:bg-green-700 text-white font-medium rounded-lg transition duration-150 flex items-center gap-2">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
+                    </svg>
+                    Add question
+                </button>
+            </div>
+
+            <div id="questions-list" class="divide-y divide-gray-200">
+            </div>
+        </div>
+
+        <div class="text-center">
+            <a href="/Views/play/play.html"
+                class="inline-flex items-center px-6 py-3 bg-blue-600 hover:bg-blue-700 text-white font-medium rounded-lg transition duration-150">
+                <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z">
+                    </path>
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                </svg>
+                Play Quiz
+            </a>
+        </div>
+    </div>
+
+    <div id="question-modal" class="fixed inset-0 flex items-center justify-center z-50 hidden">
+        <div class="modal-overlay fixed inset-0"></div>
+        <div class="bg-white rounded-2xl shadow-2xl p-8 max-w-2xl w-full mx-4 relative z-10">
+            <div class="mb-6">
+                <h3 id="modal-title" class="text-2xl font-bold text-gray-900">Create new question</h3>
+            </div>
+
+            <form id="question-form">
+                <div class="mb-6">
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Title</label>
+                    <input type="text" id="question-title" placeholder="What does HTML stand for?"
+                        class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 text-lg">
+                </div>
+
+                <div class="mb-8">
+                    <label class="block text-sm font-medium text-gray-700 mb-3">Answers</label>
+                    <div id="answers-container" class="space-y-3">
+                    </div>
+                </div>
+
+                <div class="flex justify-end space-x-4 pt-6 border-t border-gray-200">
+                    <button type="button" id="cancel-btn"
+                        class="px-6 py-3 bg-gray-600 hover:bg-gray-700 text-white font-medium rounded-lg transition duration-150">
+                        Cancel
+                    </button>
+                    <button type="submit" id="save-btn"
+                        class="px-6 py-3 bg-blue-600 hover:bg-blue-700 text-white font-medium rounded-lg transition duration-150">
+                        Create
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="edit.js"></script>
+</body>
+
+</html>

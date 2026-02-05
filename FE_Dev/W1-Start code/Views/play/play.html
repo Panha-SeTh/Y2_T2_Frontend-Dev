@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Quiz App - Play Quiz</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background:white;
+      min-height: 100vh;
+    }
+
+    .quiz-option:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    }
+
+    .quiz-option.selected {
+      border-color: #3b82f6;
+      background-color: #eff6ff;
+    }
+
+    .modal-overlay {
+      background-color: rgba(0, 0, 0, 0.5);
+    }
+  </style>
+</head>
+
+<body class="bg-white">
+  <nav class="bg-white shadow-lg">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between h-16">
+        <div class="flex items-center">
+          <div class="flex-shrink-0 flex items-center">
+            <img class="w-8 h-8 mr-2 flex items-center" src="/Img/logo.png" alt="Quiz App Logo">
+            <h1 class="text-2xl font-bold text-gray-900"><span>Quiz App</span></h1>
+          </div>
+        </div>
+        <div class="flex items-center space-x-4">
+          <a href="/index.html"
+            class="px-4 py-2 rounded-lg bg-gray-100 hover:bg-gray-200 text-gray-800 font-medium transition duration-150">
+            Home
+          </a>
+          <a href="/Views/play/play.html"
+            class="px-4 py-2 rounded-lg bg-blue-600 hover:bg-blue-700 text-white font-medium transition duration-150">
+            Play Quiz
+          </a>
+          <a href="/Views/edit/edit.html"
+            class="px-4 py-2 rounded-lg bg-green-600 hover:bg-green-700 text-white font-medium transition duration-150">
+            Create Quiz
+          </a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <div class="max-w-4xl mx-auto mt-8 px-4">
+    <div class="text-center mb-8">
+      <h1 class="text-4xl font-bold text-black mb-2">Quiz App</h1>
+      <p class="text-xl text-black/80">Play quiz</p>
+    </div>
+
+    <div class="bg-gray-300 rounded-xl shadow-lg p-6 mb-6">
+      <div class="flex justify-between items-center mb-6">
+        <div class="text-center">
+          <div class="text-sm text-gray-500 mb-1">Question</div>
+          <div class="text-2xl font-bold text-gray-900">
+            <span id="current-question">1</span>/<span id="total-questions">3</span>
+          </div>
+        </div>
+        <div class="text-center">
+          <div class="text-sm text-gray-500 mb-1">Score</div>
+          <div class="text-2xl font-bold text-gray-900">
+            <span id="score">0</span> points
+          </div>
+        </div>
+      </div>
+
+      <div class="mb-8">
+        <h3 class="text-2xl font-semibold text-gray-800 mb-6" id="question-text">What does HTML stand for?</h3>
+
+        <div class="space-y-4" id="options-container">
+        </div>
+      </div>
+
+      <div class="flex justify-between pt-6 border-t border-gray-200">
+        <button id="prev-btn"
+          class="px-6 py-3 bg-gray-600 hover:bg-gray-700 text-white font-medium rounded-lg transition duration-150">
+          ← Previous
+        </button>
+        <button id="next-btn"
+          class="px-6 py-3 bg-blue-600 hover:bg-blue-700 text-white font-medium rounded-lg transition duration-150">
+          Next →
+        </button>
+        <button id="submit-btn"
+          class="px-6 py-3 bg-green-600 hover:bg-green-700 text-white font-medium rounded-lg transition duration-150 hidden">
+          Submit Quiz
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div id="results-modal" class="fixed inset-0 flex items-center justify-center z-50 hidden">
+    <div class="modal-overlay fixed inset-0"></div>
+    <div class="bg-white rounded-2xl shadow-2xl p-8 max-w-md w-full mx-4 relative z-10 transform transition-all">
+      <div class="text-center">
+        <div class="w-16 h-16 bg-yellow-100 rounded-full flex items-center justify-center mx-auto mb-6">
+          <span class="text-3xl">🏆</span>
+        </div>
+        <h2 class="text-3xl font-bold text-gray-900 mb-4">Quiz Completed!</h2>
+        <div class="text-4xl font-bold text-blue-600 mb-6" id="final-score">0/3</div>
+        <p class="text-gray-600 mb-8" id="result-message">You can do better!</p>
+        <div class="flex space-x-4">
+          <button id="retry-btn"
+            class="flex-1 px-6 py-3 bg-blue-600 hover:bg-blue-700 text-white font-medium rounded-lg transition duration-150">
+            Try Again
+          </button>
+          <button id="home-btn"
+            class="flex-1 px-6 py-3 bg-gray-600 hover:bg-gray-700 text-white font-medium rounded-lg transition duration-150">
+            Go Home
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="play.js"></script>
+</body>
+
+</html>
